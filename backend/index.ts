@@ -1,13 +1,12 @@
-#!/usr/bin/env node
-
 /**
  * Module dependencies.
  */
+import { HttpError } from "http-errors";
+import http from "http";
+import debug0 from "debug";
+import app from "./app";
 
-var app = require('../app');
-var debug = require('debug')('media-manager:server');
-var http = require('http');
-
+var debug = debug0('media-manager:server');
 /**
  * Get port from environment and store in Express.
  */
@@ -33,7 +32,7 @@ server.on('listening', onListening);
  * Normalize a port into a number, string, or false.
  */
 
-function normalizePort(val) {
+function normalizePort(val: string) {
   var port = parseInt(val, 10);
 
   if (isNaN(port)) {
@@ -53,7 +52,7 @@ function normalizePort(val) {
  * Event listener for HTTP server "error" event.
  */
 
-function onError(error) {
+function onError(error: HttpError) {
   if (error.syscall !== 'listen') {
     throw error;
   }
@@ -85,6 +84,6 @@ function onListening() {
   var addr = server.address();
   var bind = typeof addr === 'string'
     ? 'pipe ' + addr
-    : 'port ' + addr.port;
+    : 'port ' + addr?.port ?? '?';
   debug('Listening on ' + bind);
 }
