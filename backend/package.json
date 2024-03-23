@@ -3,12 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "lint": "eslint . --ext ts --ignore-path .eslintignore",
+    "lint": "eslint \"**/*.{ts,js}\"",
+    "format": "prettier . --write",
+    "lint-all": "npm run lint && npm run format",
+    "lint-staged": "lint-staged",
     "compile": "tsc",
     "clean": "rimraf ./dist/",
     "copy-assets": "copyfiles views/*.ejs public/*/*.css dist",
-    "build": "npm run clean && npm run lint && npm run compile && npm run copy-assets",
-    "start": "node ./dist/index"
+    "build": "npm run clean && npm run lint-all && npm run compile && npm run copy-assets",
+    "start": "node ./dist/index",
+    "prepare": "cd .. && husky backend/.husky"
   },
   "dependencies": {
     "cookie-parser": "~1.4.4",
@@ -27,7 +31,18 @@
     "@typescript-eslint/parser": "^7.3.1",
     "copyfiles": "^2.4.1",
     "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "husky": "^9.0.11",
+    "lint-staged": "^15.2.2",
+    "prettier": "3.2.5",
     "rimraf": "^5.0.5",
     "typescript": "^5.4.3"
+  },
+  "lint-staged": {
+    "**/*.{ts,js}": [
+      "eslint",
+      "prettier --write -u"
+    ],
+    "!**/*.{ts,js}": "prettier --write -u"
   }
 }

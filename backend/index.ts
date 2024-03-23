@@ -1,10 +1,10 @@
 /**
  * Module dependencies.
  */
-import { HttpError } from "http-errors";
-import http from "http";
-import debug0 from "debug";
-import app from "./app";
+import { HttpError } from 'http-errors';
+import http from 'http';
+import debug0 from 'debug';
+import app from './app';
 
 const debug = debug0('media-manager:server');
 /**
@@ -16,7 +16,7 @@ app.set('port', port);
 /**
  * Create HTTP server.
  */
-const server = http.createServer(app);
+var server = http.createServer(app);
 
 /**
  * Listen on provided port, on all network interfaces.
@@ -55,9 +55,8 @@ function onError(error: HttpError) {
     throw error;
   }
 
-  const bind = typeof port === 'string'
-    ? `Pipe ${port}`
-    : `Port ${String(port)}`;
+  const bind =
+    typeof port === 'string' ? `Pipe ${port}` : `Port ${String(port)}`;
 
   // handle specific listen errors with friendly messages
   switch (error.code) {
@@ -85,6 +84,6 @@ function onListening() {
   } else if (addr?.port !== undefined) {
     debug(`Listening on port ${String(addr.port)}`);
   } else {
-    debug('Server "listen" event emitted, but no address found')
+    debug('Server "listen" event emitted, but no address found');
   }
 }

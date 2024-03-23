@@ -1,9 +1,7 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": [
-      "ES2022"
-    ],
+    "lib": ["ES2022"],
     "moduleDetection": "force",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
@@ -21,6 +19,7 @@
     "noImplicitAny": true,
     "strictNullChecks": true,
     "useUnknownInCatchVariables": true,
+
     "noUncheckedIndexedAccess": true,
     "skipLibCheck": true
   }
