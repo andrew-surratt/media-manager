@@ -1,10 +1,13 @@
 import createError, { HttpError } from 'http-errors';
 import usersRouter from './routes/users';
 import indexRouter from './routes/index';
+import swaggerRouter from './routes/swagger';
 import logger from 'morgan';
 import cookieParser from 'cookie-parser';
 import path from 'path';
 import express, { Request, Response, NextFunction } from 'express';
+import { RegisterRoutes } from './build/routes';
+import swaggerUi from 'swagger-ui-express';
 
 const app = express();
 
@@ -16,10 +19,16 @@ app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, '..', 'public')));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+
+// tsoa OpenAPI spec
+if (process.env.NODE_ENV === 'development') {
+  app.use('/docs', swaggerUi.serve, swaggerRouter);
+  RegisterRoutes(app);
+}
 
 // catch 404 and forward to error handler
 app.use(function (_req: Request, _res: Response, next: NextFunction) {

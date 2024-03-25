@@ -4,7 +4,7 @@
 import { HttpError } from 'http-errors';
 import http from 'http';
 import debug0 from 'debug';
-import app from './app';
+import app from './src/app';
 
 const debug = debug0('media-manager:server');
 /**
@@ -16,7 +16,7 @@ app.set('port', port);
 /**
  * Create HTTP server.
  */
-var server = http.createServer(app);
+const server = http.createServer(app);
 
 /**
  * Listen on provided port, on all network interfaces.
@@ -82,7 +82,7 @@ function onListening() {
   if (typeof addr === 'string') {
     debug(`Listening on pipe ${addr}`);
   } else if (addr?.port !== undefined) {
-    debug(`Listening on port ${String(addr.port)}`);
+    debug(`Listening at https://localhost:${String(addr.port)}`);
   } else {
     debug('Server "listen" event emitted, but no address found');
   }

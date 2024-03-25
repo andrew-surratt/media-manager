@@ -15,7 +15,7 @@
 
 ## Start in Debug Mode
 
-`DEBUG=media-manager:* npm start`
+`npm run start:dev`
 
 ## Start in Production Mode
 
