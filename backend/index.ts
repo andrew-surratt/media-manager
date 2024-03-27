@@ -82,7 +82,7 @@ function onListening() {
   if (typeof addr === 'string') {
     debug(`Listening on pipe ${addr}`);
   } else if (addr?.port !== undefined) {
-    debug(`Listening at https://localhost:${String(addr.port)}`);
+    debug(`Listening at http://localhost:${String(addr.port)}`);
   } else {
     debug('Server "listen" event emitted, but no address found');
   }

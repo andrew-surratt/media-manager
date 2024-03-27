@@ -5,11 +5,11 @@ import swaggerRouter from './routes/swagger';
 import logger from 'morgan';
 import cookieParser from 'cookie-parser';
 import path from 'path';
-import express, { Request, Response, NextFunction } from 'express';
+import express, { Request, Response, NextFunction, Express } from 'express';
 import { RegisterRoutes } from './build/routes';
 import swaggerUi from 'swagger-ui-express';
 
-const app = express();
+const app: Express = express();
 
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
